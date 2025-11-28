@@ -1,0 +1,9 @@
+weight<-c(65.4,78.3,80.5,68.5)
+weight
+mean(weight)
+sd(weight)
+gender<-c("m","m","w","m")
+table(gender)
+is.numeric(gender)
+is.logical(gender)
+is.character(gender)

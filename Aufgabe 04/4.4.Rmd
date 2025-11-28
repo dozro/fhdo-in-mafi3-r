@@ -1,0 +1,49 @@
+---
+title: "4_4_b"
+author: "Rye"
+date: "`r Sys.Date()`"
+output: html_document
+runtime: shiny
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Aufgabe 4.4 b
+
+Betrachten Sie erneut das Beispiel der Mensabeilagen. Es stehen lediglich 5 Beilagen zu Verfügung: "Salat" , "Erbsen", "Kartoffeln", "Pflaumen" und "Pudding". Schreiben Sie einen `sample`-Befehl, um aus diesen 5 Beilagen drei zufällig auszuw¨ ahlen:
+
+### ohne Wiederholung
+
+```{r r1, echo=TRUE}
+beilagen <- c("Salat", "Erbsen", "Kartoffeln", "Pflaumen", "Pudding")
+sample(beilagen, 3, FALSE)
+```
+
+### mit Wiederholungen
+
+```{r r2, echo=TRUE}
+beilagen <- c("Salat", "Erbsen", "Kartoffeln", "Pflaumen", "Pudding")
+sample(beilagen, 3, TRUE)
+```
+
+## Aufgabe 4.4 c
+
+Nun sei bekannt, dass die Beilagen nicht gleich beliebt sind. Und zwar wird bei jeder Entscheidung mit Wahrscheinlichkeit von 50% Salat genommen. Die restlichen 50% verteilen sich gleichermaßen auf die anderen vier Beilagen. Schreiben Sie nun einen weiteren sample-Befehl, um bei dieser Situation aus 5 Beilagen drei zufällig auszuwählen:
+
+### ohne Wiederholung
+
+```{r r3, echo=TRUE}
+beilagen <- c("Salat", "Erbsen", "Kartoffeln", "Pflaumen", "Pudding")
+prob <- c(0.5, 0.125, 0.125, 0.125, 0.125)
+sample(beilagen, 3, FALSE, prob)
+```
+
+### mit Wiederholungen
+
+```{r r4, echo=TRUE}
+beilagen <- c("Salat", "Erbsen", "Kartoffeln", "Pflaumen", "Pudding")
+prob <- c(0.5, 0.125, 0.125, 0.125, 0.125)
+sample(beilagen, 3, TRUE, prob)
+```

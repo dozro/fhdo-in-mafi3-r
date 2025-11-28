@@ -1,0 +1,46 @@
+---
+title: "Aufgabe 06.03"
+author: Rye
+output: html_notebook
+---
+
+# Aufgabe 06.03
+
+## a)
+
+Ein Student, der keine Zeit hat, sich auf einen 10-Fragen-Multiple-Choice-Test vorzubereiten, beschließt, bei jeder Frage aufs Geratewohl zu raten. Dabei besitzt jede Frage fünf Antwortm¨ oglichkeiten, wovon eine genau richtig ist. Der Test gilt als bestanden, wenn acht oder mehr Fragen richtig beantwortet sind. Wie groß ist die Wahrscheinlichkeit des Studenten, den Test zu bestehen?
+
+```{r 1}
+p = 1/5
+P8 = choose(10, 8) * p^8 *(1-p)^(10-8)
+P9 = choose(10, 9) * p^9 *(1-p)^(10-9)
+P10 = choose(10, 10) * p^10 *(1-p)^(10-10)
+PGE8 = P8+P9+P10
+print(PGE8)
+```
+
+## b)
+
+Erwartungswert für Anrufe in 3 Minuten
+
+```{r 2}
+lambda <- 9 
+```
+
+Rechnung
+
+```{r 3}
+# x = 0
+dp1 <- dpois(0, lambda = lambda)
+# x = 1
+dp2 <- dpois(1, lambda = lambda)
+# x = 2
+dp3 <- dpois(2, lambda = lambda)
+```
+
+Die Wahrscheinlichkeit für mehr als 2 Anrufe innerhalb von 3 Minuten
+
+```{r 4}
+wahrscheinlichkeit <- 1-(dp1 + dp2 + dp3)
+print(wahrscheinlichkeit)
+```
